@@ -1,6 +1,6 @@
 # 🇬🇳 ScolaGuinée - Gestion Scolaire Hors-Ligne
 
-**ScolaGuinée** est une extension navigateur (Chrome / Edge / Brave) conçue comme une solution complète de gestion scolaire, administrative et financière, spécialement adaptée aux établissements scolaires privés en Guinée. 
+**ScolaGuinée** est une extension navigateur (Chrome / Edge / Brave) conçue par Mamadou pathe camara Etudiant a l'universite general lansana conte de sonfonia  comme une solution complète de gestion scolaire, administrative et financière, spécialement adaptée aux établissements scolaires privés en Guinée. 
 
 L'application fonctionne **100 % hors-ligne** (aucune connexion internet requise) et s'ouvre en plein écran dans un nouvel onglet pour offrir une expérience fluide et rapide.
 
