@@ -1,362 +1,1535 @@
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="light">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Store officiel de mes extensions de navigateur — Téléchargement direct pour Chrome, Firefox, Edge et Brave.">
-  <title>ExtStore — Mes Extensions de Navigateur</title>
-
-  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
-
-  <!-- Styles personnalisés (chemins relatifs pour GitHub Pages) -->
-  <link rel="stylesheet" href="./style.css">
+  <title>ScolaGuinée - Gestion Scolaire Hors-Ligne</title>
+  
+  <!-- Fichiers CSS Locaux (100% Hors-Ligne & Conforme Manifest V3) -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
 
-  <!-- =====================================================================
-       BARRE DE NAVIGATION PRINCIPALE
-       ===================================================================== -->
-  <nav class="navbar navbar-expand-lg sticky-top store-navbar border-bottom">
-    <div class="container py-1">
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="./index.html">
-        <span class="brand-logo d-inline-flex align-items-center justify-content-center rounded-3 text-white">
-          <i class="bi bi-puzzle-fill"></i>
-        </span>
-        <span>ExtStore</span>
-      </a>
+  <!-- ============================================================
+       APPLICATION PRINCIPALE (ÉCRAN)
+       ============================================================ -->
+  <div id="app-layout">
 
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Afficher le menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse gap-3 mt-2 mt-lg-0" id="navbarContent">
-        <!-- Barre de recherche en temps réel -->
-        <form class="d-flex flex-grow-1 mx-lg-4 my-2 my-lg-0" role="search" onsubmit="return false;">
-          <div class="input-group search-group">
-            <span class="input-group-text bg-transparent border-end-0 text-secondary">
-              <i class="bi bi-search"></i>
-            </span>
-            <input
-              type="search"
-              id="searchInput"
-              class="form-control border-start-0 ps-0"
-              placeholder="Rechercher une extension par nom, fonctionnalité ou permission..."
-              aria-label="Rechercher une extension"
-              autocomplete="off"
-            >
-            <button
-              type="button"
-              id="clearSearchBtn"
-              class="btn btn-outline-secondary border-start-0 d-none"
-              aria-label="Effacer la recherche"
-              title="Effacer"
-            >
-              <i class="bi bi-x-lg"></i>
-            </button>
-          </div>
-        </form>
-
-        <!-- Bouton Mode Clair / Mode Sombre -->
-        <div class="d-flex align-items-center gap-2 justify-content-end">
-          <button
-            type="button"
-            id="themeToggleBtn"
-            class="btn btn-outline-secondary rounded-pill d-inline-flex align-items-center gap-2 px-3"
-            aria-label="Basculer entre le mode clair et le mode sombre"
-          >
-            <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
-            <span id="themeLabel" class="small fw-medium">Mode sombre</span>
-          </button>
-        </div>
+    <!-- ------------------------------------------------------------
+         BARRE LATÉRALE DE NAVIGATION (SIDEBAR)
+         ------------------------------------------------------------ -->
+    <aside class="app-sidebar no-print">
+      <!-- Bandeau tricolore de la Guinée -->
+      <div class="guinea-flag-bar">
+        <div class="bar-red"></div>
+        <div class="bar-yellow"></div>
+        <div class="bar-green"></div>
       </div>
-    </div>
-  </nav>
 
-  <!-- =====================================================================
-       EN-TÊTE HERO & DÉTECTION DU NAVIGATEUR
-       ===================================================================== -->
-  <header class="store-hero border-bottom">
-    <div class="container py-4 py-md-5">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-8">
-          <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary border border-primary-subtle px-3 py-2 mb-3">
-            <i class="bi bi-stars me-1"></i> Distribution directe &amp; open-access
-          </span>
-          <h1 class="display-6 fw-bold mb-2">Mes extensions de navigateur developpée par Mamadou pathe camara</h1>
-          <p class="lead text-body-secondary mb-0">
-            Découvrez et installez mes outils directement dans votre navigateur favori, sans intermédiaire.
-          </p>
-        </div>
-        <div class="col-lg-4 text-lg-end">
-          <div class="detected-browser-card d-inline-flex align-items-center gap-3 p-3 rounded-4 border text-start">
-            <div id="detectedBrowserIcon" class="browser-badge-icon d-flex align-items-center justify-content-center rounded-3">
-              <i class="bi bi-globe fs-4"></i>
-            </div>
-            <div>
-              <div class="small text-body-secondary">Navigateur détecté</div>
-              <div id="detectedBrowserName" class="fw-semibold">Détection en cours...</div>
-            </div>
+      <!-- En-tête école -->
+      <div class="sidebar-header">
+        <div class="school-brand">
+          <img id="sidebar-school-logo" src="icons/icon48.png" alt="Logo École" class="school-logo-mini">
+          <div style="min-width: 0;">
+            <div id="sidebar-school-name" class="school-title">ScolaGuinée</div>
+            <span class="school-subtitle">Système Scolaire Guinéen</span>
           </div>
         </div>
       </div>
-    </div>
-  </header>
 
-  <!-- =====================================================================
-       CONTENU PRINCIPAL : FILTRES & CATALOGUE
-       ===================================================================== -->
-  <main class="container py-4 py-md-5 flex-grow-1">
-    <!-- Barre de filtres par navigateur -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-      <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrer par navigateur">
-        <button type="button" class="btn btn-filter active" data-filter="all">
-          <i class="bi bi-grid-fill me-1"></i> Tous
-        </button>
-        <button type="button" class="btn btn-filter" data-filter="chrome">
-          <i class="bi bi-browser-chrome me-1"></i> Chrome
-        </button>
-        <button type="button" class="btn btn-filter" data-filter="firefox">
-          <i class="bi bi-browser-firefox me-1"></i> Firefox
-        </button>
-        <button type="button" class="btn btn-filter" data-filter="edge">
-          <i class="bi bi-browser-edge me-1"></i> Edge
-        </button>
-        <button type="button" class="btn btn-filter" data-filter="brave">
-          <i class="bi bi-shield-fill me-1"></i> Brave
-        </button>
-      </div>
-
-      <div class="text-body-secondary small fw-medium">
-        <span id="resultsCount">0</span> extension(s) affichée(s)
-      </div>
-    </div>
-
-    <!-- Grille responsive des extensions -->
-    <div id="extensionsGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-      <!-- Généré dynamiquement par app.js -->
-    </div>
-
-    <!-- État vide si aucun résultat -->
-    <div id="emptyState" class="text-center py-5 d-none">
-      <div class="empty-state-icon mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
-        <i class="bi bi-search fs-2 text-secondary"></i>
-      </div>
-      <h2 class="h5 fw-bold">Aucune extension trouvée</h2>
-      <p class="text-body-secondary mb-3">
-        Essayez un autre mot-clé ou réinitialisez les filtres de navigateur.
-      </p>
-      <button type="button" id="resetFiltersBtn" class="btn btn-outline-primary rounded-pill px-4">
-        <i class="bi bi-arrow-counterclockwise me-1"></i> Réinitialiser les filtres
-      </button>
-    </div>
-  </main>
-
-  <!-- =====================================================================
-       PIED DE PAGE
-       ===================================================================== -->
-  <footer class="border-top py-4 mt-auto">
-    <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 text-body-secondary small">
-      <div>
-        <i class="bi bi-puzzle me-1"></i> <strong>ExtStore</strong> — Hébergé statiquement sur GitHub Pages
-      </div>
-      <div>
-        <a href="#" class="text-decoration-none link-secondary" id="openInstallHelpFooter">
-          <i class="bi bi-question-circle me-1"></i> Comment installer un fichier <code>.zip</code> ?
+      <!-- Menu de navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Général</div>
+        <a href="#dashboard" class="sidebar-link active" data-view="dashboard">
+          <i class="bi bi-speedometer2"></i>
+          <span>Tableau de Bord</span>
         </a>
+
+        <div class="nav-section-label">Pédagogie & Élèves</div>
+        <a href="#students" class="sidebar-link" data-view="students">
+          <i class="bi bi-people-fill"></i>
+          <span>Gestion des Élèves</span>
+        </a>
+        <a href="#grades" class="sidebar-link" data-view="grades">
+          <i class="bi bi-award-fill"></i>
+          <span>Notes & Bulletins A4</span>
+        </a>
+        <a href="#teachers" class="sidebar-link" data-view="teachers">
+          <i class="bi bi-person-workspace"></i>
+          <span>Enseignants & Matières</span>
+        </a>
+
+        <div class="nav-section-label">Finance & Administration</div>
+        <a href="#finance" class="sidebar-link" data-view="finance">
+          <i class="bi bi-cash-stack"></i>
+          <span>Scolarité & Caisse (GNF)</span>
+        </a>
+        <a href="#settings" class="sidebar-link" data-view="settings">
+          <i class="bi bi-gear-fill"></i>
+          <span>Paramètres & Sauvegarde</span>
+        </a>
+
+        <div class="nav-section-label">Aide & Formation</div>
+        <a href="#guide" class="sidebar-link" data-view="guide">
+          <i class="bi bi-book-half text-warning"></i>
+          <span>Guide d'Utilisation</span>
+        </a>
+      </nav>
+
+      <!-- Pied de la barre latérale -->
+      <div class="sidebar-footer text-center">
+        <div class="d-flex align-items-center justify-content-center gap-1 text-success mb-1">
+          <i class="bi bi-shield-check"></i>
+          <span class="fw-semibold">100% Hors-Ligne</span>
+        </div>
+        <div class="text-white-50 small">Version 1.0 • Guinée Pro</div>
       </div>
-    </div>
-  </footer>
+    </aside>
 
-  <!-- =====================================================================
-       MODALE 1 : DÉTAILS DE L'EXTENSION
-       ===================================================================== -->
-  <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header border-bottom px-4 py-3">
-          <div class="d-flex align-items-center gap-3">
-            <img id="modalIcon" src="./assets/scolaguinee-icon.png" alt="Icône extension" class="modal-ext-icon rounded-3 border">
-            <div>
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <h2 class="modal-title h5 fw-bold mb-0" id="detailsModalLabel">Nom de l'extension</h2>
-                <span id="modalVersion" class="badge rounded-pill text-bg-secondary">v1.0.0</span>
-              </div>
-              <div id="modalCompatibility" class="d-flex flex-wrap gap-2 mt-1"></div>
-            </div>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+    <!-- ------------------------------------------------------------
+         ZONE DE CONTENU PRINCIPALE
+         ------------------------------------------------------------ -->
+    <main class="app-main">
+      <!-- Barre supérieure (Top Navbar) -->
+      <header class="top-navbar no-print">
+        <div class="d-flex align-items-center gap-3">
+          <h5 id="page-title" class="mb-0 fw-bold text-dark">Tableau de Bord</h5>
+          <span id="header-academic-year" class="badge bg-primary px-3 py-2 rounded-pill">Année 2025-2026</span>
         </div>
 
-        <div class="modal-body p-4">
-          <!-- Description complète -->
-          <section class="mb-4">
-            <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-2">
-              <i class="bi bi-info-circle me-1"></i> Description
-            </h3>
-            <p id="modalFullDescription" class="mb-0 lh-base"></p>
-          </section>
-
-          <!-- Permissions -->
-          <section class="mb-4">
-            <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-2">
-              <i class="bi bi-shield-lock me-1"></i> Permissions demandées
-            </h3>
-            <div id="modalPermissions" class="d-flex flex-column gap-2"></div>
-          </section>
-
-          <!-- Captures d'écran -->
-          <section>
-            <h3 class="h6 text-uppercase text-body-secondary fw-bold mb-2">
-              <i class="bi bi-images me-1"></i> Captures d'écran
-            </h3>
-            <div id="modalScreenshots"></div>
-          </section>
-        </div>
-
-        <div class="modal-footer border-top px-4 py-3 d-flex justify-content-between flex-wrap gap-2">
-          <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
-            Fermer
+        <div class="d-flex align-items-center gap-2">
+          <!-- Guide rapide -->
+          <button class="btn btn-outline-warning text-dark btn-sm d-flex align-items-center gap-1" data-action="navigate" data-view="guide" title="Guide d'utilisation en français">
+            <i class="bi bi-question-circle-fill text-warning"></i>
+            <span>Guide d'Utilisation</span>
           </button>
-          <button type="button" id="modalInstallBtn" class="btn btn-primary rounded-pill px-4 fw-semibold">
-            <i class="bi bi-download me-2"></i> Ajouter au navigateur
+          <!-- Raccourcis rapides -->
+          <button class="btn btn-outline-success btn-sm d-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#modal-add-payment">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span>Nouveau Paiement</span>
+          </button>
+          <button class="btn btn-primary btn-sm d-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#modal-add-student">
+            <i class="bi bi-person-plus-fill"></i>
+            <span>Inscrire un Élève</span>
           </button>
         </div>
-      </div>
-    </div>
-  </div>
+      </header>
 
-  <!-- =====================================================================
-       MODALE 2 : GUIDE D'INSTALLATION MANUELLE (.ZIP) POUR CHROME / EDGE / BRAVE
-       ===================================================================== -->
-  <div class="modal fade" id="installGuideModal" tabindex="-1" aria-labelledby="installGuideModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header border-bottom px-4 py-3">
-          <div class="d-flex align-items-center gap-2">
-            <span class="badge text-bg-success rounded-pill px-3 py-2">
-              <i class="bi bi-download me-1"></i> Téléchargement lancé
-            </span>
-            <h2 class="modal-title h5 fw-bold mb-0" id="installGuideModalLabel">
-              Installer <span id="guideExtensionName">l'extension</span> en 3 étapes
-            </h2>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
+      <!-- Conteneur des Vues Dynamiques -->
+      <div class="content-wrapper">
 
-        <div class="modal-body p-4">
-          <div id="guideNoticeAlert" class="alert alert-info d-flex align-items-start gap-2 rounded-3 mb-4" role="alert">
-            <i class="bi bi-info-circle-fill fs-5 mt-1"></i>
-            <div class="small">
-              Le fichier <strong id="guideZipFilename">extension.zip</strong> est en cours de téléchargement.
-              Si le téléchargement ne démarre pas,
-              <a id="guideFallbackLink" href="#" download class="alert-link">cliquez ici pour le relancer</a>.
-            </div>
-          </div>
-
-          <div class="row g-3">
-            <!-- Étape 1 -->
-            <div class="col-md-4">
-              <div class="install-step-card h-100 p-3 rounded-4 border">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                  <span class="step-number">1</span>
-                  <h3 class="h6 fw-bold mb-0">Décompresser le .zip</h3>
+        <!-- ============================================================
+             MODULE 6 : TABLEAU DE BORD (DASHBOARD)
+             ============================================================ -->
+        <section id="view-dashboard" class="app-view">
+          <!-- Cartes statistiques en haut de page -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="stat-card stat-card-blue d-flex align-items-center gap-3">
+                <div class="stat-icon-wrapper">
+                  <i class="bi bi-people"></i>
                 </div>
-                <div class="step-illustration my-3 text-center text-primary">
-                  <i class="bi bi-file-earmark-zip-fill display-5"></i>
+                <div>
+                  <div class="stat-label">Total Élèves</div>
+                  <div id="stat-total-students" class="stat-value">0</div>
+                  <small id="stat-gender-ratio" class="text-muted">0 Garçons • 0 Filles</small>
                 </div>
-                <p class="small text-body-secondary mb-0">
-                  Faites un clic droit sur le fichier <code>.zip</code> téléchargé puis choisissez
-                  <strong>« Extraire tout... »</strong> dans un dossier permanent.
-                </p>
               </div>
             </div>
 
-            <!-- Étape 2 -->
-            <div class="col-md-4">
-              <div class="install-step-card h-100 p-3 rounded-4 border">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                  <span class="step-number">2</span>
-                  <h3 class="h6 fw-bold mb-0">Mode développeur</h3>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="stat-card stat-card-green d-flex align-items-center gap-3">
+                <div class="stat-icon-wrapper">
+                  <i class="bi bi-cash-coin"></i>
                 </div>
-                <div class="step-illustration my-3 text-center text-primary">
-                  <i class="bi bi-toggles display-5"></i>
+                <div>
+                  <div class="stat-label">Total Encaissé</div>
+                  <div id="stat-total-paid" class="stat-value text-success" style="font-size: 1.35rem;">0 GNF</div>
+                  <small class="text-muted">Tous modes confondus</small>
                 </div>
-                <p class="small text-body-secondary mb-2">
-                  Ouvrez la page des extensions et activez <strong>Mode développeur</strong> en haut à droite :
-                </p>
-                <div class="input-group input-group-sm">
-                  <input type="text" id="browserExtensionsUrlInput" class="form-control font-monospace" value="chrome://extensions" readonly aria-label="Adresse des extensions">
-                  <button class="btn btn-outline-primary" type="button" id="copyExtensionsUrlBtn" title="Copier l'adresse">
-                    <i class="bi bi-clipboard"></i>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="stat-card stat-card-red d-flex align-items-center gap-3">
+                <div class="stat-icon-wrapper">
+                  <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div>
+                  <div class="stat-label">Total Impayés</div>
+                  <div id="stat-total-debt" class="stat-value text-danger" style="font-size: 1.35rem;">0 GNF</div>
+                  <small id="stat-debt-count" class="text-danger fw-semibold">0 élèves en retard</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="stat-card stat-card-amber d-flex align-items-center gap-3">
+                <div class="stat-icon-wrapper">
+                  <i class="bi bi-mortarboard"></i>
+                </div>
+                <div>
+                  <div class="stat-label">Enseignants</div>
+                  <div id="stat-total-teachers" class="stat-value">0</div>
+                  <small class="text-muted">Corps professoral actif</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section centrale : Derniers paiements & Retards -->
+          <div class="row g-4">
+            <!-- Derniers règlements enregistrés -->
+            <div class="col-12 col-lg-8">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-clock-history text-primary"></i>
+                    Derniers Paiements Enregistrés
+                  </h6>
+                  <button class="btn btn-sm btn-link text-decoration-none" data-action="navigate" data-view="finance">Voir tout</button>
+                </div>
+                <div class="app-card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table custom-table table-hover align-middle mb-0">
+                      <thead>
+                        <tr>
+                          <th>N° Reçu</th>
+                          <th>Élève & Classe</th>
+                          <th>Date</th>
+                          <th>Motif</th>
+                          <th>Montant (GNF)</th>
+                          <th>Mode</th>
+                          <th class="text-end">Reçu</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dashboard-recent-payments-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Élèves avec retards de scolarité -->
+            <div class="col-12 col-lg-4">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-bell-fill text-danger"></i>
+                    Alertes Retards de Scolarité
+                  </h6>
+                  <span class="badge bg-danger rounded-pill" id="dashboard-debtors-count">0</span>
+                </div>
+                <div class="app-card-body p-0">
+                  <ul class="list-group list-group-flush" id="dashboard-debtors-list">
+                    <!-- Rempli en JS -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             MODULE 2 : GESTION DES ÉLÈVES & INSCRIPTION
+             ============================================================ -->
+        <section id="view-students" class="app-view d-none">
+          <div class="app-card">
+            <div class="app-card-header flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <h6 class="app-card-title">
+                  <i class="bi bi-people-fill text-primary"></i>
+                  Répertoire Général des Élèves
+                </h6>
+                <span id="students-count-badge" class="badge bg-secondary">0 élèves</span>
+              </div>
+              <button class="btn btn-primary btn-sm d-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#modal-add-student">
+                <i class="bi bi-person-plus-fill"></i>
+                <span>Inscrire un Élève</span>
+              </button>
+            </div>
+
+            <div class="app-card-body">
+              <!-- Filtres et recherche en direct -->
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-6 col-lg-5">
+                  <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="text" id="students-search-input" class="form-control" placeholder="Rechercher par nom, prénom ou matricule...">
+                  </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-4">
+                  <select id="students-class-filter" class="form-select">
+                    <option value="">Toutes les classes</option>
+                    <!-- Options de classes dynamiques -->
+                  </select>
+                </div>
+                <div class="col-12 col-md-2 col-lg-3 text-end">
+                  <button id="students-reset-filters-btn" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tableau dynamique des élèves -->
+              <div class="table-responsive">
+                <table class="table custom-table table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Élève</th>
+                      <th>Matricule</th>
+                      <th>Sexe</th>
+                      <th>Classe</th>
+                      <th>Tuteur & Contact</th>
+                      <th>Scolarité</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="students-table-tbody">
+                    <!-- Rempli dynamiquement -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             MODULE 3 : COMPTABILITÉ, SCOLARITÉ & REÇUS
+             ============================================================ -->
+        <section id="view-finance" class="app-view d-none">
+          <!-- Onglets de la finance -->
+          <ul class="nav nav-pills mb-3" id="finance-tabs">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#fin-tab-payments">
+                <i class="bi bi-receipt"></i> Historique des Paiements
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#fin-tab-unpaid">
+                <i class="bi bi-exclamation-octagon"></i> Suivi des Impayés & Relances
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#fin-tab-fees">
+                <i class="bi bi-sliders"></i> Configuration des Frais par Classe
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Sous-onglet 1 : Historique des paiements -->
+            <div class="tab-pane fade show active" id="fin-tab-payments">
+              <div class="app-card">
+                <div class="app-card-header flex-wrap gap-2">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-wallet2 text-success"></i>
+                    Grand Livre des Recettes Scolaires
+                  </h6>
+                  <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-primary btn-sm" data-action="print-all-receipts-class">
+                      <i class="bi bi-printer-fill"></i> Imprimer Tous les Reçus
+                    </button>
+                    <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modal-add-payment">
+                      <i class="bi bi-plus-circle"></i> Enregistrer un Paiement
+                    </button>
+                  </div>
+                </div>
+                <div class="app-card-body">
+                  <div class="table-responsive">
+                    <table class="table custom-table table-hover align-middle">
+                      <thead>
+                        <tr>
+                          <th>N° Reçu</th>
+                          <th>Date</th>
+                          <th>Élève</th>
+                          <th>Classe</th>
+                          <th>Motif / Tranche</th>
+                          <th>Montant Payé</th>
+                          <th>Mode & Réf</th>
+                          <th class="text-end">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="finance-payments-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sous-onglet 2 : Suivi des impayés -->
+            <div class="tab-pane fade" id="fin-tab-unpaid">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-people text-danger"></i>
+                    Élèves avec Solde Débiteur
+                  </h6>
+                  <div class="d-flex align-items-center gap-2">
+                    <span id="unpaid-total-sum-badge" class="badge bg-danger fs-6">Total Dû : 0 GNF</span>
+                  </div>
+                </div>
+                <div class="app-card-body">
+                  <div class="table-responsive">
+                    <table class="table custom-table table-hover align-middle">
+                      <thead>
+                        <tr>
+                          <th>Matricule</th>
+                          <th>Nom & Prénom</th>
+                          <th>Classe</th>
+                          <th>Total Frais</th>
+                          <th>Déjà Versé</th>
+                          <th>Reste à Payer</th>
+                          <th>Contact Tuteur</th>
+                          <th class="text-end">Régulariser</th>
+                        </tr>
+                      </thead>
+                      <tbody id="finance-unpaid-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sous-onglet 3 : Configuration des frais par classe -->
+            <div class="tab-pane fade" id="fin-tab-fees">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-cash-coin text-primary"></i>
+                    Grille Tarifaire par Classe (en Francs Guinéens - GNF)
+                  </h6>
+                  <button class="btn btn-sm btn-outline-primary" data-action="add-class">
+                    <i class="bi bi-plus-lg"></i> Ajouter une Classe
+                  </button>
+                </div>
+                <div class="app-card-body">
+                  <div class="table-responsive">
+                    <table class="table custom-table table-bordered align-middle">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Classe</th>
+                          <th>Niveau</th>
+                          <th>Inscription</th>
+                          <th>1ère Tranche</th>
+                          <th>2ème Tranche</th>
+                          <th>3ème Tranche</th>
+                          <th>Total Annuel</th>
+                          <th class="text-end">Modifier</th>
+                        </tr>
+                      </thead>
+                      <tbody id="finance-classes-fees-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             MODULE 4 : ENSEIGNANTS & MATIÈRES
+             ============================================================ -->
+        <section id="view-teachers" class="app-view d-none">
+          <div class="row g-4">
+            <!-- Gestion des Enseignants -->
+            <div class="col-12 col-xl-6">
+              <div class="app-card h-100">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-person-badge text-primary"></i>
+                    Corps Enseignant
+                  </h6>
+                  <button class="btn btn-primary btn-sm" data-action="add-teacher">
+                    <i class="bi bi-person-plus"></i> Nouvel Enseignant
+                  </button>
+                </div>
+                <div class="app-card-body">
+                  <div class="table-responsive">
+                    <table class="table custom-table table-hover align-middle">
+                      <thead>
+                        <tr>
+                          <th>Nom & Prénom</th>
+                          <th>Spécialité</th>
+                          <th>Statut</th>
+                          <th>Salaire (GNF)</th>
+                          <th class="text-end">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="teachers-table-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matières et Coefficients par Classe -->
+            <div class="col-12 col-xl-6">
+              <div class="app-card h-100">
+                <div class="app-card-header flex-wrap gap-2">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-journal-bookmark text-success"></i>
+                    Matières & Coefficients
+                  </h6>
+                  <div class="d-flex align-items-center gap-2">
+                    <select id="subjects-class-select" class="form-select form-select-sm" style="width: auto;">
+                      <!-- Classes -->
+                    </select>
+                    <button class="btn btn-success btn-sm text-nowrap" data-action="add-subject">
+                      <i class="bi bi-plus-lg"></i> Ajouter Matière
+                    </button>
+                  </div>
+                </div>
+                <div class="app-card-body">
+                  <div class="table-responsive">
+                    <table class="table custom-table table-hover align-middle">
+                      <thead>
+                        <tr>
+                          <th>Matière</th>
+                          <th>Code</th>
+                          <th>Coefficient</th>
+                          <th>Enseignant Responsable</th>
+                          <th class="text-end">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="subjects-table-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             MODULE 5 : SAISIE DES NOTES & BULLETINS A4
+             ============================================================ -->
+        <section id="view-grades" class="app-view d-none">
+          <!-- Barre de sélection de la classe et de la période -->
+          <div class="app-card mb-3">
+            <div class="app-card-body py-3">
+              <div class="row g-2 align-items-end">
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label small fw-bold text-muted mb-1">Classe :</label>
+                  <select id="grades-class-select" class="form-select">
+                    <!-- Classes -->
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label small fw-bold text-muted mb-1">Matière :</label>
+                  <select id="grades-subject-select" class="form-select">
+                    <option value="">Toutes les matières</option>
+                    <!-- Matières de la classe -->
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label small fw-bold text-muted mb-1">Période / Évaluation :</label>
+                  <select id="grades-term-select" class="form-select">
+                    <option value="Trimestre 1">1er Trimestre</option>
+                    <option value="Trimestre 2">2ème Trimestre</option>
+                    <option value="Trimestre 3">3ème Trimestre</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 d-flex gap-2">
+                  <button class="btn btn-primary w-100 text-nowrap" data-action="add-student-to-class" title="Inscrire un élève directement dans cette classe">
+                    <i class="bi bi-person-plus-fill"></i> + Ajouter Élève
                   </button>
                 </div>
               </div>
             </div>
+          </div>
 
-            <!-- Étape 3 -->
-            <div class="col-md-4">
-              <div class="install-step-card h-100 p-3 rounded-4 border">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                  <span class="step-number">3</span>
-                  <h3 class="h6 fw-bold mb-0">Charger l'extension</h3>
+          <!-- Onglets : Grille de saisie vs Classement & Bulletins -->
+          <ul class="nav nav-tabs mb-3" id="grades-tabs">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#grades-tab-entry">
+                <i class="bi bi-pencil-square"></i> Grille de Saisie Rapide
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#grades-tab-ranking">
+                <i class="bi bi-trophy"></i> Palmarès & Impression des Bulletins A4
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Saisie rapide des notes -->
+            <div class="tab-pane fade show active" id="grades-tab-entry">
+              <div class="app-card">
+                <div class="app-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <span id="grades-class-badge" class="badge bg-primary">Classe</span>
+                    <span id="grades-students-count-badge" class="badge bg-secondary">0 élève(s)</span>
+                    <span id="grades-autosave-badge" class="badge bg-success-subtle text-success border border-success-subtle">
+                      <i class="bi bi-shield-check"></i> Sauvegarde automatique active
+                    </span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-primary btn-sm" data-action="add-student-to-class">
+                      <i class="bi bi-person-plus-fill"></i> Inscrire un Élève
+                    </button>
+                    <button id="grades-save-all-btn" class="btn btn-success btn-sm">
+                      <i class="bi bi-check2-circle"></i> Enregistrer Tout
+                    </button>
+                  </div>
                 </div>
-                <div class="step-illustration my-3 text-center text-primary">
-                  <i class="bi bi-folder-check display-5"></i>
+                <div class="app-card-body p-0">
+                  <div class="table-responsive" style="max-height: 520px;">
+                    <table class="table custom-table table-bordered align-middle mb-0 text-center">
+                      <thead class="table-light sticky-top">
+                        <tr>
+                          <th class="text-start" style="min-width: 180px;">Élève</th>
+                          <th style="min-width: 140px;">Matière</th>
+                          <th style="width: 70px;">Coef</th>
+                          <th style="width: 110px;">Note Classe (/20)</th>
+                          <th style="width: 110px;">Note Compo (/20)</th>
+                          <th style="width: 100px;">Moyenne (/20)</th>
+                          <th style="width: 100px;">Points</th>
+                          <th class="text-start" style="min-width: 200px;">Appréciation de l'Enseignant</th>
+                        </tr>
+                      </thead>
+                      <tbody id="grades-entry-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-                <p class="small text-body-secondary mb-0">
-                  Cliquez sur <strong>« Charger l'extension non empaquetée »</strong> puis sélectionnez le dossier décompressé contenant <code>manifest.json</code>.
-                </p>
+              </div>
+            </div>
+
+            <!-- Palmarès & Impression des Bulletins -->
+            <div class="tab-pane fade" id="grades-tab-ranking">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-award text-warning"></i>
+                    Classement Officiel de la Classe & Édition des Bulletins
+                  </h6>
+                  <button class="btn btn-outline-primary btn-sm" data-action="print-all-bulletins">
+                    <i class="bi bi-printer"></i> Imprimer Tous les Bulletins de la Classe
+                  </button>
+                </div>
+                <div class="app-card-body">
+                  <div class="table-responsive">
+                    <table class="table custom-table table-hover align-middle">
+                      <thead>
+                        <tr>
+                          <th>Rang</th>
+                          <th>Matricule</th>
+                          <th>Nom & Prénom</th>
+                          <th>Points Obtenus</th>
+                          <th>Total Coef</th>
+                          <th>Moyenne Générale (/20)</th>
+                          <th>Mention</th>
+                          <th class="text-end">Imprimer Bulletin A4</th>
+                        </tr>
+                      </thead>
+                      <tbody id="grades-ranking-tbody">
+                        <!-- Rempli en JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="modal-footer border-top px-4 py-3">
-          <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">
-            C'est compris !
-          </button>
+        <!-- ============================================================
+             MODULE 1 : PARAMÈTRES DE L'ÉCOLE & SAUVEGARDE
+             ============================================================ -->
+        <section id="view-settings" class="app-view d-none">
+          <div class="row g-4">
+            <!-- Profil et identité de l'établissement -->
+            <div class="col-12 col-lg-7">
+              <div class="app-card">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-building-gear text-primary"></i>
+                    Identité Officielle de l'Établissement
+                  </h6>
+                </div>
+                <div class="app-card-body">
+                  <form id="settings-school-form">
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <label class="form-label fw-semibold">Nom de l'École :</label>
+                        <input type="text" id="set-school-name" class="form-control" required>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Slogan / Devise :</label>
+                        <input type="text" id="set-school-slogan" class="form-control" placeholder="ex: Discipline - Travail - Réussite">
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Année Scolaire en Cours :</label>
+                        <input type="text" id="set-academic-year" class="form-control" placeholder="ex: 2025-2026" required>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label fw-semibold">Adresse Complète (Guinée) :</label>
+                        <input type="text" id="set-school-address" class="form-control" placeholder="ex: Kipé, Commune de Ratoma, Conakry" required>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Téléphone(s) :</label>
+                        <input type="text" id="set-school-phone" class="form-control" placeholder="ex: (+224) 622 00 00 00" required>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Direction Préfectorale / Communale (DPE/DCE) :</label>
+                        <input type="text" id="set-school-dpe" class="form-control" placeholder="ex: DCE de Ratoma - Ville de Conakry">
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Nom du Directeur / Chef d'Établissement :</label>
+                        <input type="text" id="set-school-director" class="form-control">
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Email :</label>
+                        <input type="email" id="set-school-email" class="form-control">
+                      </div>
+                      <div class="col-12 text-end mt-4">
+                        <button type="submit" class="btn btn-primary px-4">
+                          <i class="bi bi-save"></i> Enregistrer les Modifications
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo & Sauvegardes Clé USB -->
+            <div class="col-12 col-lg-5">
+              <!-- Carte Logo de l'École -->
+              <div class="app-card mb-4">
+                <div class="app-card-header">
+                  <h6 class="app-card-title">
+                    <i class="bi bi-image text-success"></i>
+                    Logo de l'Établissement
+                  </h6>
+                </div>
+                <div class="app-card-body text-center">
+                  <img id="settings-logo-preview" src="icons/icon128.png" alt="Aperçu Logo" class="img-thumbnail mb-3" style="max-height: 110px;">
+                  <div>
+                    <input type="file" id="settings-logo-file-input" accept="image/*" class="d-none">
+                    <button class="btn btn-outline-primary btn-sm" data-action="trigger-logo-file">
+                      <i class="bi bi-upload"></i> Changer le Logo
+                    </button>
+                  </div>
+                  <small class="text-muted d-block mt-2">Le logo apparaîtra sur les reçus de caisse et les bulletins scolaires A4.</small>
+                </div>
+              </div>
+
+              <!-- Carte Sauvegarde & Clé USB -->
+              <div class="app-card border-primary">
+                <div class="app-card-header bg-light">
+                  <h6 class="app-card-title text-primary">
+                    <i class="bi bi-usb-drive-fill"></i>
+                    Sauvegarde & Sécurité des Données
+                  </h6>
+                </div>
+                <div class="app-card-body">
+                  <p class="small text-muted">
+                    Toutes les données sont stockées à 100% sur cet ordinateur. Exportez régulièrement une copie de sécurité sur clé USB.
+                  </p>
+                  
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-success" data-action="export-json">
+                      <i class="bi bi-download"></i> Exporter la Sauvegarde (Fichier JSON)
+                    </button>
+
+                    <input type="file" id="settings-restore-file-input" accept=".json" class="d-none">
+                    <button class="btn btn-outline-secondary" data-action="trigger-restore-file">
+                      <i class="bi bi-upload"></i> Importer une Sauvegarde
+                    </button>
+
+                    <hr class="my-2">
+
+                    <button class="btn btn-outline-danger btn-sm" data-action="reset-demo">
+                      <i class="bi bi-arrow-repeat"></i> Réinitialiser aux Données Démo Guinéennes
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             MODULE 7 : GUIDE D'UTILISATION COMPLET EN FRANÇAIS
+             Accessible en 5 minutes pour maîtriser toutes les fonctionnalités
+             ============================================================ -->
+        <section id="view-guide" class="app-view d-none">
+          <!-- Bannière d'accueil du Guide -->
+          <div class="card border-0 shadow-sm text-white mb-4" style="background: linear-gradient(135deg, #1a365d 0%, #0d9488 100%);">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="p-3 bg-white bg-opacity-20 rounded-circle text-white">
+                  <i class="bi bi-book-half fs-1"></i>
+                </div>
+                <div>
+                  <h3 class="fw-bold mb-1">Guide d'Utilisation Pratique • ScolaGuinée Pro</h3>
+                  <p class="mb-0 text-white-50 fs-6">
+                    Maîtrisez l'ensemble du logiciel en 5 minutes chrono ! Suivez ces étapes simples pour gérer votre école sans stress, 100% hors-ligne.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglets de navigation du guide -->
+          <ul class="nav nav-pills mb-4 flex-wrap gap-2" id="guide-nav-pills">
+            <li class="nav-item">
+              <button class="nav-link active fw-semibold" data-bs-toggle="pill" data-bs-target="#guide-tab-start">
+                <i class="bi bi-rocket-takeoff-fill me-1"></i> 1. Démarrage Rapide
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#guide-tab-students">
+                <i class="bi bi-people-fill me-1"></i> 2. Inscriptions & Élèves
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#guide-tab-payments">
+                <i class="bi bi-cash-stack me-1"></i> 3. Paiements & Scolarité (dès 500 FG)
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#guide-tab-grades">
+                <i class="bi bi-award-fill me-1"></i> 4. Notes & Bulletins A4
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#guide-tab-teachers">
+                <i class="bi bi-person-workspace me-1"></i> 5. Enseignants & Matières
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#guide-tab-backup">
+                <i class="bi bi-usb-drive-fill me-1"></i> 6. Sauvegarde Clé USB
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- PARTIE 1 : DÉMARRAGE RAPIDE -->
+            <div class="tab-pane fade show active" id="guide-tab-start">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-gear-fill me-2"></i>Partie 1 : Configuration initiale de votre École
+                  </h5>
+                  <p class="text-muted">
+                    À faire dès la première utilisation pour que tous vos reçus de caisse et bulletins portent le nom et le logo officiels de votre établissement.
+                  </p>
+
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <div class="fw-bold fs-6 text-dark mb-2">
+                          <span class="badge bg-primary me-2">Étape 1</span>Renseigner les coordonnées de l'école
+                        </div>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Cliquez sur <strong>« Paramètres & Sauvegarde »</strong> dans le menu de gauche.</li>
+                          <li class="mb-2">Saisissez le <strong>Nom de l'école</strong> (ex: <em>Groupe Scolaire Hadja Aïcha</em>).</li>
+                          <li class="mb-2">Indiquez l'<strong>Année Scolaire</strong> (ex: <em>2025-2026</em>), le <strong>Téléphone</strong> et la <strong>DPE/DCE</strong> de rattachement.</li>
+                          <li>Cliquez sur le bouton vert <strong>« Enregistrer les Modifications »</strong>.</li>
+                        </ol>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <div class="fw-bold fs-6 text-dark mb-2">
+                          <span class="badge bg-primary me-2">Étape 2</span>Définir les tarifs de scolarité par classe
+                        </div>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Allez dans le menu <strong>« Scolarité & Caisse »</strong> &rarr; onglet <strong>« Configuration des Frais par Classe »</strong>.</li>
+                          <li class="mb-2">Cliquez sur <strong>« Modifier »</strong> sur la ligne de la classe voulue (ex: <em>10ème Année</em>).</li>
+                          <li class="mb-2">Saisissez le montant de l'inscription et des 3 tranches en Francs Guinéens (ex: 200 000 FG + 600 000 FG...).</li>
+                          <li>Validez : le total annuel est calculé automatiquement et sert de référence de solde !</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="alert alert-info mt-3 mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-lightbulb-fill fs-4 text-primary"></i>
+                    <div>
+                      <strong>Astuce Logo :</strong> Vous pouvez importer le logo de votre école (image PNG ou JPG). Il apparaîtra automatiquement sur tous les reçus de paiement et sur les bulletins officiels A4 !
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARTIE 2 : ÉLÈVES & INSCRIPTIONS -->
+            <div class="tab-pane fade" id="guide-tab-students">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-person-plus-fill me-2"></i>Partie 2 : Inscrire, Rechercher et Gérer les Élèves
+                  </h5>
+
+                  <div class="row g-3">
+                    <div class="col-12 col-lg-7">
+                      <div class="p-3 bg-light rounded border mb-3">
+                        <div class="fw-bold text-dark mb-2">
+                          <span class="badge bg-success me-2">Action</span>Comment inscrire un nouvel élève en 3 clics :
+                        </div>
+                        <ol class="text-muted ps-3 mb-0">
+                          <li class="mb-2">Cliquez sur le bouton bleu <strong>« Inscrire un Élève »</strong> en haut à droite.</li>
+                          <li class="mb-2">Le système génère automatiquement un <strong>Matricule Unique</strong> (ex: <em>GN-2026-016</em>).</li>
+                          <li class="mb-2">Sélectionnez la <strong>Classe d'affectation</strong> dans la liste (de la Maternelle à la Terminale).</li>
+                          <li class="mb-2">Remplissez le <strong>Nom</strong>, <strong>Prénom</strong>, date/lieu de naissance, nom et téléphone du tuteur.</li>
+                          <li>Cliquez sur <strong>« Enregistrer l'Élève »</strong>. Il est immédiatement opérationnel dans les notes et la caisse !</li>
+                        </ol>
+                      </div>
+
+                      <div class="p-3 bg-light rounded border">
+                        <div class="fw-bold text-dark mb-2">
+                          <span class="badge bg-primary me-2">Recherche</span>Retrouver un dossier instantanément :
+                        </div>
+                        <p class="small text-muted mb-0">
+                          Dans le menu <strong>« Gestion des Élèves »</strong>, tapez simplement un nom, un prénom ou un matricule dans la barre de recherche : la liste se filtre en direct sans recharger la page. Vous pouvez aussi filtrer par classe.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-lg-5">
+                      <div class="p-3 bg-white rounded border shadow-sm">
+                        <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Boutons d'action sur chaque élève :</h6>
+                        <ul class="list-unstyled mb-0">
+                          <li class="mb-3 d-flex align-items-center gap-2">
+                            <span class="btn btn-sm btn-outline-info disabled"><i class="bi bi-eye"></i></span>
+                            <div>
+                              <strong>Œil (Bleu clair) :</strong> Ouvre la fiche complète de l'élève avec son bilan financier, l'historique complet de ses versements et le bouton pour imprimer tous ses reçus.
+                            </div>
+                          </li>
+                          <li class="mb-3 d-flex align-items-center gap-2">
+                            <span class="btn btn-sm btn-outline-success disabled"><i class="bi bi-cash"></i></span>
+                            <div>
+                              <strong>Billet (Vert) :</strong> Ouvre directement le formulaire d'encaissement pour cet élève avec son reste à payer pré-affiché.
+                            </div>
+                          </li>
+                          <li class="mb-3 d-flex align-items-center gap-2">
+                            <span class="btn btn-sm btn-outline-primary disabled"><i class="bi bi-pencil"></i></span>
+                            <div>
+                              <strong>Crayon (Bleu) :</strong> Corrige une faute dans le nom, change de classe ou met à jour le numéro du tuteur.
+                            </div>
+                          </li>
+                          <li class="d-flex align-items-center gap-2">
+                            <span class="btn btn-sm btn-outline-danger disabled"><i class="bi bi-trash"></i></span>
+                            <div>
+                              <strong>Poubelle (Rouge) :</strong> Supprime l'élève avec message de confirmation sécurisé.
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARTIE 3 : PAIEMENTS & SCOLARITÉ -->
+            <div class="tab-pane fade" id="guide-tab-payments">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold text-success mb-3">
+                    <i class="bi bi-cash-stack me-2"></i>Partie 3 : Paiements Libres en Francs Guinéens (dès 500 FG) & Statut « À jour »
+                  </h5>
+
+                  <div class="alert alert-success border-success d-flex align-items-center gap-3 mb-4">
+                    <i class="bi bi-check-circle-fill fs-2 text-success"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Règle d'or de la Caisse : Aucune contrainte de montant !</h6>
+                      <p class="mb-0 small">
+                        Un parent peut verser n'importe quelle somme : <strong>500 FG, 1 000 FG, 25 000 FG, 150 000 FG ou plus</strong>. Le logiciel accepte chaque versement, l'ajoute au total déjà payé et recalcule automatiquement le reste à payer.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-dark mb-2">Comment enregistrer un versement :</h6>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Cliquez sur le bouton vert <strong>« Nouveau Paiement »</strong> (en haut ou dans la Caisse).</li>
+                          <li class="mb-2"><strong>Recherche instantanée :</strong> Tapez simplement les premières lettres du nom, prénom ou matricule (ex: <em>Diallo</em> ou <em>GN-2026-001</em>) dans la barre de recherche : la liste filtrée apparaît en direct avec le reste à payer de chaque élève. Cliquez sur son nom pour le sélectionner.</li>
+                          <li class="mb-2">Choisissez le motif (ex: <em>Versement libre / Scolarité</em>, <em>1ère tranche</em>, etc.).</li>
+                          <li class="mb-2">Saisissez le <strong>Montant versé</strong> (ex: <em>500</em>, <em>50 000</em> ou <em>600 000</em>).</li>
+                          <li class="mb-2">Sélectionnez le mode : <strong>Espèces</strong>, <strong>Orange Money</strong> ou <strong>MTN MoMo</strong>.</li>
+                          <li>Cliquez sur <strong>« Valider & Imprimer le Reçu Double »</strong> : le reçu A4 officiel s'ouvre pour impression directe !</li>
+                        </ol>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-dark mb-2">Comment fonctionne le statut « L'élève est à jour » :</h6>
+                        <ul class="small text-muted ps-3 mb-0">
+                          <li class="mb-3">
+                            <span class="badge bg-danger me-1">Non payé</span> :
+                            L'élève n'a encore versé aucun franc sur l'année scolaire.
+                          </li>
+                          <li class="mb-3">
+                            <span class="badge bg-warning text-dark me-1">En cours / Solde restant</span> :
+                            L'élève a déjà fait un ou plusieurs versements, mais il reste un solde par rapport au montant annuel de sa classe. Le solde restant s'affiche en rouge.
+                          </li>
+                          <li class="mb-3">
+                            <span class="badge bg-success me-1"><i class="bi bi-check-circle me-1"></i>L'élève est à jour</span> :
+                            Dès que le cumul des versements atteint ou dépasse la scolarité annuelle, ce badge vert s'affiche automatiquement partout (liste des élèves, fiche élève, reçus de paiement).
+                          </li>
+                          <li>
+                            <strong>Reçu Officiel Double :</strong> Chaque reçu est généré sur 1 page A4 avec la <strong>Souche École</strong> en haut et l'<strong>Exemplaire Parent</strong> en bas, séparés par une ligne de découpage aux ciseaux.
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-white rounded border mt-3">
+                    <h6 class="fw-bold text-dark mb-2">
+                      <i class="bi bi-printer-fill text-primary me-2"></i>Impression Groupée de Tous les Reçus :
+                    </h6>
+                    <p class="small text-muted mb-0">
+                      Vous pouvez imprimer <strong>tous les reçus enregistrés dans l'école en 1 seul clic</strong> en appuyant sur le bouton <strong>« Imprimer Tous les Reçus »</strong> dans l'onglet Caisse. De même, dans la fiche détaillée d'un élève (icône œil), cliquez sur <strong>« Imprimer Tous les Reçus de cet Élève »</strong> pour éditer l'historique complet de ses versements.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARTIE 4 : NOTES & BULLETINS -->
+            <div class="tab-pane fade" id="guide-tab-grades">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-award-fill me-2"></i>Partie 4 : Saisie des Notes, Classement et Bulletins A4
+                  </h5>
+
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-dark mb-2">1. Comment saisir les notes :</h6>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Allez dans le menu <strong>« Notes & Bulletins A4 »</strong>.</li>
+                          <li class="mb-2">Choisissez la <strong>Classe</strong> et le <strong>Trimestre</strong> (ex: <em>10ème Année • Trimestre 1</em>).</li>
+                          <li class="mb-2">Dans la grille, entrez la <strong>Note de Classe /20</strong> et la <strong>Note de Compo /20</strong> pour chaque élève et matière.</li>
+                          <li class="mb-2">La moyenne de la matière et les points coefficientés se calculent <strong>automatiquement en direct</strong> !</li>
+                          <li>Toutes les notes sont <strong>sauvegardées automatiquement</strong> à chaque frappe dans votre navigateur.</li>
+                        </ol>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-dark mb-2">2. Comment imprimer TOUS les bulletins en 1 clic :</h6>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Cliquez sur l'onglet <strong>« Palmarès & Bulletins »</strong> juste à côté de la grille.</li>
+                          <li class="mb-2">Le tableau affiche le rang officiel (1er, 2ème, 3ème...), les moyennes générales et les mentions (Très Bien, Bien, Passable...).</li>
+                          <li class="mb-2">Pour imprimer tous les élèves d'un coup : cliquez sur le bouton <strong>« Imprimer Tous les Bulletins de la Classe »</strong> en haut à droite !</li>
+                          <li>Chaque élève a automatiquement son bulletin officiel sur <strong>une page A4 propre</strong> avec logo, en-tête guinéen et signatures !</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARTIE 5 : ENSEIGNANTS & MATIÈRES -->
+            <div class="tab-pane fade" id="guide-tab-teachers">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-person-workspace me-2"></i>Partie 5 : Gestion des Enseignants et Matières par Classe
+                  </h5>
+
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-dark mb-2">Enregistrer un Enseignant :</h6>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Allez dans le menu <strong>« Enseignants & Matières »</strong>.</li>
+                          <li class="mb-2">Cliquez sur <strong>« Ajouter un Enseignant »</strong>.</li>
+                          <li class="mb-2">Indiquez son nom, prénom, numéro de téléphone, spécialité et salaire mensuel en FG.</li>
+                          <li>Enregistrez : il apparaîtra ensuite dans la liste d'attribution des cours !</li>
+                        </ol>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-dark mb-2">Configurer les Matières et Coefficients :</h6>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Sélectionnez la classe dans le menu déroulant (ex: <em>7ème Année</em> ou <em>Terminale SM</em>).</li>
+                          <li class="mb-2">Toutes les matières officielles du programme guinéen sont pré-chargées avec leurs coefficients !</li>
+                          <li class="mb-2">Cliquez sur <strong>« Modifier »</strong> pour changer le coefficient ou assigner l'enseignant titulaire.</li>
+                          <li>Cliquez sur <strong>« Ajouter une Matière »</strong> si vous dispensez des cours optionnels (ex: Informatique).</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARTIE 6 : SAUVEGARDE SUR CLÉ USB -->
+            <div class="tab-pane fade" id="guide-tab-backup">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-usb-drive-fill me-2"></i>Partie 6 : Sécuriser vos Données sur Clé USB (Protection Maximale)
+                  </h5>
+
+                  <div class="alert alert-warning border-warning d-flex align-items-center gap-3 mb-4">
+                    <i class="bi bi-shield-exclamation fs-2 text-warning"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Votre école fonctionne 100% hors-ligne (sans internet)</h6>
+                      <p class="mb-0 small">
+                        Aucune donnée ne part sur internet. Tout est stocké dans votre ordinateur. Pour éviter toute perte en cas de panne d'ordinateur, <strong>exportez une sauvegarde sur clé USB au moins une fois par semaine</strong> !
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-success mb-2">
+                          <i class="bi bi-download me-1"></i>Comment sauvegarder sur Clé USB :
+                        </h6>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Allez dans le menu <strong>« Paramètres & Sauvegarde »</strong>.</li>
+                          <li class="mb-2">Cliquez sur le bouton vert <strong>« Exporter la Sauvegarde (Fichier JSON) »</strong>.</li>
+                          <li class="mb-2">Un fichier nommé <code>Sauvegarde_ScolaGuinee_DATE.json</code> est téléchargé.</li>
+                          <li>Copiez ce fichier sur votre clé USB : toutes vos inscriptions, notes et reçus y sont en sécurité !</li>
+                        </ol>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="p-3 bg-light rounded border h-100">
+                        <h6 class="fw-bold text-primary mb-2">
+                          <i class="bi bi-upload me-1"></i>Comment restaurer sur un autre ordinateur :
+                        </h6>
+                        <ol class="small text-muted ps-3 mb-0">
+                          <li class="mb-2">Branchez votre clé USB sur le nouvel ordinateur.</li>
+                          <li class="mb-2">Ouvrez ScolaGuinée et allez dans <strong>« Paramètres & Sauvegarde »</strong>.</li>
+                          <li class="mb-2">Cliquez sur <strong>« Importer une Sauvegarde »</strong> et sélectionnez le fichier <code>.json</code> sur la clé.</li>
+                          <li>En 2 secondes, toutes les données de l'école réapparaissent comme par magie !</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       ZONE D'IMPRESSION A4 EXCLUSIVE (@media print)
+       Injectée à la volée avant window.print()
+       ============================================================ -->
+  <div id="print-container">
+    <!-- Le contenu de reçu ou bulletin est inséré ici par JavaScript -->
+  </div>
+
+  <!-- ============================================================
+       MODALS DE L'APPLICATION
+       ============================================================ -->
+
+  <!-- Modal Inscription / Modification Élève -->
+  <div class="modal fade" id="modal-add-student" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="student-form">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="student-modal-title">
+              <i class="bi bi-person-plus-fill me-2"></i>Inscription d'un Nouvel Élève
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="student-edit-id">
+            
+            <div class="row g-3">
+              <!-- Matricule auto-généré -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Matricule Unique :</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-qr-code"></i></span>
+                  <input type="text" id="std-matricule" class="form-control fw-bold text-primary" required readonly>
+                </div>
+                <small class="text-muted">Généré automatiquement par le système guinéen</small>
+              </div>
+
+              <!-- Classe -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Classe d'Affectation :</label>
+                <select id="std-class-select" class="form-select" required>
+                  <!-- Classes -->
+                </select>
+              </div>
+
+              <!-- Nom & Prénom -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Nom de Famille :</label>
+                <input type="text" id="std-lastname" class="form-control" placeholder="Saisir le nom de famille" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Prénom(s) :</label>
+                <input type="text" id="std-firstname" class="form-control" placeholder="Saisir le(s) prénom(s)" required>
+              </div>
+
+              <!-- Sexe, Date & Lieu de Naissance -->
+              <div class="col-12 col-md-4">
+                <label class="form-label fw-bold">Sexe :</label>
+                <select id="std-gender" class="form-select" required>
+                  <option value="M">Masculin (Garçon)</option>
+                  <option value="F">Féminin (Fille)</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label fw-bold">Date de Naissance :</label>
+                <input type="date" id="std-birthdate" class="form-control" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label fw-bold">Lieu de Naissance :</label>
+                <input type="text" id="std-birthplace" class="form-control" placeholder="Saisir le lieu de naissance" required>
+              </div>
+
+              <!-- Tuteur & Contact -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Nom Complet du Tuteur / Parent :</label>
+                <input type="text" id="std-tutor-name" class="form-control" placeholder="Nom complet du tuteur / parent" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Téléphone du Tuteur :</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                  <input type="text" id="std-tutor-phone" class="form-control" placeholder="Numéro de téléphone du tuteur" required>
+                </div>
+              </div>
+
+              <!-- Photo de l'élève -->
+              <div class="col-12">
+                <label class="form-label fw-bold">Photo de l'Élève :</label>
+                <div class="d-flex align-items-center gap-3">
+                  <img id="std-photo-preview" src="" alt="Aperçu" class="student-photo-preview d-none">
+                  <input type="file" id="std-photo-file" class="form-control" accept="image/*">
+                </div>
+                <small class="text-muted">Optionnelle. Enregistrée directement en base de données locale.</small>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-check2"></i> Enregistrer l'Élève
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Enregistrement d'un Paiement -->
+  <div class="modal fade" id="modal-add-payment" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="payment-form">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title">
+              <i class="bi bi-cash-stack me-2"></i>Enregistrer un Paiement & Reçu de Caisse
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <!-- Recherche Instantanée d'Élève (Autocomplete) -->
+              <div class="col-12 position-relative">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="form-label fw-bold mb-0">
+                    <i class="bi bi-search text-success me-1"></i>Rechercher l'Élève Bénéficiaire :
+                  </label>
+                  <button type="button" id="pay-student-clear-btn" class="btn btn-sm btn-link text-danger text-decoration-none p-0 d-none" title="Changer d'élève">
+                    <i class="bi bi-x-circle me-1"></i>Changer d'élève / Effacer (×)
+                  </button>
+                </div>
+                
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                  <input type="text" id="pay-student-search-input" class="form-control border-start-0" placeholder="Rechercher un élève par nom, prénom ou matricule..." autocomplete="off" required>
+                </div>
+                
+                <!-- Champ masqué conservant l'ID pour la validation et l'enregistrement -->
+                <input type="hidden" id="pay-student-select" name="pay-student-select">
+
+                <!-- Liste déroulante des résultats de recherche instantanée -->
+                <div id="pay-student-suggestions" class="dropdown-menu shadow-lg w-100 p-0 mt-1 border-0" style="max-height: 280px; overflow-y: auto; display: none; z-index: 1060; border: 1px solid #cbd5e1 !important;">
+                  <!-- Rempli dynamiquement en direct -->
+                </div>
+              </div>
+
+              <!-- Encadré état financier de l'élève sélectionné -->
+              <div class="col-12" id="pay-student-info-box" style="display: none;">
+                <div class="p-3 bg-light border rounded d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong id="pay-student-display-name">Élève</strong>
+                    <div class="small text-muted" id="pay-student-display-class">Classe</div>
+                  </div>
+                  <div class="text-end">
+                    <span class="small text-muted d-block">Reste à payer :</span>
+                    <span id="pay-student-display-balance" class="fw-bold text-danger fs-5">0 GNF</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- N° de Reçu & Date -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">N° Reçu (Automatique) :</label>
+                <input type="text" id="pay-receipt-no" class="form-control fw-bold" readonly>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Date & Heure du Paiement :</label>
+                <input type="datetime-local" id="pay-date" class="form-control" required>
+              </div>
+
+              <!-- Motif / Tranche -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Motif du Paiement :</label>
+                <select id="pay-fee-type" class="form-select" required>
+                  <option value="Versement libre / Scolarité">Versement libre / Avance scolarité (dès 500 FG)</option>
+                  <option value="Inscription">Frais d'Inscription</option>
+                  <option value="1ère tranche">1ère Tranche</option>
+                  <option value="2ème tranche">2ème Tranche</option>
+                  <option value="3ème tranche">3ème Tranche</option>
+                  <option value="Totalité de l'année">Solde Annuel Complet</option>
+                  <option value="Autre / Fournitures">Autre frais scolaire</option>
+                </select>
+              </div>
+
+              <!-- Montant versé en Francs Guinéens -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold text-success">Montant Payé (en FG / GNF) :</label>
+                <div class="input-group">
+                  <input type="number" id="pay-amount" class="form-control form-control-lg fw-bold text-success" min="500" step="100" placeholder="ex: 500, 10000, 500000..." required>
+                  <span class="input-group-text fw-bold">GNF</span>
+                </div>
+                <small class="text-success fw-semibold d-block mt-1">
+                  <i class="bi bi-check-circle-fill me-1"></i>Versement libre accepté dès 500 FG (calcul automatique du solde).
+                </small>
+              </div>
+
+              <!-- Mode de règlement -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Mode de Règlement :</label>
+                <select id="pay-method" class="form-select" required>
+                  <option value="Espèces">Espèces (Caisse Centrale)</option>
+                  <option value="Orange Money">Orange Money Guinée</option>
+                  <option value="MTN MoMo">MTN Mobile Money</option>
+                </select>
+              </div>
+
+              <!-- Référence transaction -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Référence Transaction / Bordereau :</label>
+                <input type="text" id="pay-ref" class="form-control" placeholder="ex: OM-893041 ou Reçu N°">
+              </div>
+
+              <!-- Caissier / Économe & Note -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Caissier / Agent Émetteur :</label>
+                <input type="text" id="pay-cashier" class="form-control" value="Dr. Kourouma" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold">Observation / Commentaire :</label>
+                <input type="text" id="pay-note" class="form-control" placeholder="Remarque éventuelle">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            <button type="submit" form="payment-form" class="btn btn-success px-4 fw-bold">
+              <i class="bi bi-printer-fill"></i> Valider & Imprimer le Reçu Double
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Fiche Détaillée d'un Élève -->
+  <div class="modal fade" id="modal-view-student" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title">
+            <i class="bi bi-person-lines-fill me-2"></i>Fiche Individuelle de l'Élève
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modal-view-student-body">
+          <!-- Rempli en JS -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODALE 3 : INFORMATION FIREFOX (SI .XPI NON CONFIGURÉ)
-       ===================================================================== -->
-  <div class="modal fade" id="firefoxInfoModal" tabindex="-1" aria-labelledby="firefoxInfoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header border-bottom px-4 py-3">
-          <h2 class="modal-title h5 fw-bold mb-0" id="firefoxInfoModalLabel">
-            <i class="bi bi-browser-firefox text-warning me-2"></i>Paquet Firefox (.xpi) non disponible
-          </h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body p-4">
-          <p class="mb-3">
-            L'extension <strong id="firefoxInfoExtName"></strong> est actuellement empaquetée au format Chromium (<code>.zip</code>) et ne possède pas encore de fichier signé <code>.xpi</code> pour Firefox.
-          </p>
-          <p class="small text-body-secondary mb-0">
-            Vous pouvez tout de même télécharger l'archive <code>.zip</code> pour l'inspecter ou la tester temporairement via <code>about:debugging</code>.
-          </p>
-        </div>
-        <div class="modal-footer border-top px-4 py-3">
-          <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Fermer</button>
-          <a id="firefoxFallbackZipBtn" href="#" download class="btn btn-primary rounded-pill px-4">
-            <i class="bi bi-download me-1"></i> Télécharger le .zip
-          </a>
-        </div>
+  <!-- Modal Enseignant (Ajout / Modif) -->
+  <div class="modal fade" id="modal-teacher" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="teacher-form">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="teacher-modal-title">Ajouter un Enseignant</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="teacher-edit-id">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Nom :</label>
+              <input type="text" id="tch-lastname" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Prénom(s) :</label>
+              <input type="text" id="tch-firstname" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Téléphone :</label>
+              <input type="text" id="tch-phone" class="form-control" placeholder="ex: (+224) 620 00 00 00" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Spécialité / Matière :</label>
+              <input type="text" id="tch-specialty" class="form-control" placeholder="ex: Mathématiques" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Statut de Contrat :</label>
+              <select id="tch-type" class="form-select">
+                <option value="Plein temps">Plein temps</option>
+                <option value="Vacataire">Vacataire</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Salaire Mensuel ou Forfait (GNF) :</label>
+              <input type="number" id="tch-salary" class="form-control" step="50000" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
 
-  <!-- Bootstrap 5.3 JS Bundle (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <!-- Modal Matière (Ajout / Modif) -->
+  <div class="modal fade" id="modal-subject" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="subject-form">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="subject-modal-title">Ajouter une Matière</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="sub-edit-id">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Nom de la Matière :</label>
+              <input type="text" id="sub-name" class="form-control" placeholder="ex: Mathématiques" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Code Abrégé :</label>
+              <input type="text" id="sub-code" class="form-control" placeholder="ex: MATH" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Coefficient :</label>
+              <input type="number" id="sub-coefficient" class="form-control" min="1" max="10" value="2" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Enseignant Responsable :</label>
+              <select id="sub-teacher-select" class="form-select">
+                <option value="">-- Aucun enseignant assigné --</option>
+                <!-- Enseignants -->
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-success">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
-  <!-- Configuration des extensions puis logique de l'application -->
-  <script src="./extensions.js"></script>
-  <script src="./app.js"></script>
+  <!-- Modal Modifier Frais Classe -->
+  <div class="modal fade" id="modal-class-fees" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="class-fees-form">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Configuration des Frais de Scolarité (GNF)</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="fee-class-id">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Nom de la Classe :</label>
+              <input type="text" id="fee-class-name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Frais d'Inscription (GNF) :</label>
+              <input type="number" id="fee-reg" class="form-control" step="10000" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">1ère Tranche (GNF) :</label>
+              <input type="number" id="fee-t1" class="form-control" step="10000" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">2ème Tranche (GNF) :</label>
+              <input type="number" id="fee-t2" class="form-control" step="10000" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">3ème Tranche (GNF) :</label>
+              <input type="number" id="fee-t3" class="form-control" step="10000" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer les Tarifs</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fichiers JavaScript (Vanilla ES6+ et Bootstrap 5 Bundle Local) -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
